@@ -11,8 +11,9 @@ def execute_shell_command(command):
             print(str(err))
         return out, return_code
     except Exception as err:
-        print("Exception Occurred while executing module : %s", str(err))
-        return 105
+        print(f"Exception Occurred while executing module : {err}")
+        # Same (output, status) shape as the success path, so callers can unpack it
+        return b'', 105
 
 if __name__ == '__main__':
     command ='echo Deepak'
